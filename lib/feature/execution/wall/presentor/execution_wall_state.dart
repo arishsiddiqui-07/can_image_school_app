@@ -12,6 +12,9 @@ class ExecutionWallState extends Equatable {
   final String videoPath;
   final List<Map<String, dynamic>> selectedConditions;
   final List<Map<String, dynamic>> panelImages;
+  final bool uploadingPanel;
+  final bool uploadingFiles;
+  final String panelName;
   const ExecutionWallState({
     this.status = ApiStatus.initial,
     this.panels = const <Map<String, dynamic>>[],
@@ -22,6 +25,9 @@ class ExecutionWallState extends Equatable {
     this.videoPath = "",
     this.selectedConditions = const <Map<String, dynamic>>[],
     this.panelImages = const <Map<String, dynamic>>[],
+    this.uploadingPanel = false,
+    this.uploadingFiles = false,
+    this.panelName = "",
   });
 
   ExecutionWallState copywith({
@@ -34,6 +40,9 @@ class ExecutionWallState extends Equatable {
     String? videoPath,
     List<Map<String, dynamic>>? selectedConditions,
     List<Map<String, dynamic>>? panelImages,
+    bool? uploadingPanel,
+    bool? uploadingFiles,
+    String? panelName,
   }) {
     return ExecutionWallState(
       status: status ?? this.status,
@@ -45,6 +54,9 @@ class ExecutionWallState extends Equatable {
       videoPath: videoPath ?? this.videoPath,
       selectedConditions: selectedConditions ?? this.selectedConditions,
       panelImages: panelImages ?? this.panelImages,
+      uploadingPanel: uploadingPanel ?? this.uploadingPanel,
+      uploadingFiles: uploadingFiles ?? this.uploadingFiles,
+      panelName: panelName ?? this.panelName,
     );
   }
 
@@ -59,5 +71,8 @@ class ExecutionWallState extends Equatable {
     videoPath,
     selectedConditions,
     panelImages,
+    uploadingPanel,
+    uploadingFiles,
+    panelName,
   ];
 }

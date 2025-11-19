@@ -34,7 +34,7 @@ class PostRecceRoomStateNotifier extends StateNotifier<PostRecceRoomState> {
   }) async {
     Head.to(
       AppPages.postRecceRoomDetail,
-      arguments: ExecutionRoomDetailPageData(
+      arguments: CommonRoomDetailPageData(
         room: roomData,
         folderAppendedPath: folderAppendedPath,
       ),

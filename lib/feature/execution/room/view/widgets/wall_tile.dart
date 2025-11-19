@@ -8,10 +8,18 @@ import '../../../../../core/const/color_const.dart';
 class WallTile extends StatelessWidget {
   final Map<String, dynamic> wall;
   final void Function()? onTileTap;
-  const WallTile({required this.wall, this.onTileTap, super.key});
+  final void Function()? onUpload;
+  const WallTile({
+    required this.wall,
+    this.onTileTap,
+    this.onUpload,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final bool isSynced = wall["isMobileSync"] ?? false;
+    final Size size = const Size(40.0, 40.0);
     return InkWell(
       onTap: onTileTap,
       child: Container(
@@ -29,13 +37,20 @@ class WallTile extends StatelessWidget {
         child: Row(
           spacing: 8.0,
           children: [
-            if (wall["isCompleted"] ?? false) ...[
+            if (isSynced) ...[
               const Icon(
-                Icons.verified_rounded,
+                Icons.cloud_done_rounded,
                 color: ColorsConst.coolGreen,
                 size: 22.0,
               ),
             ],
+            // if (wall["isCompleted"] ?? false) ...[
+            //   const Icon(
+            //     Icons.verified_rounded,
+            //     color: ColorsConst.coolGreen,
+            //     size: 22.0,
+            //   ),
+            // ],
             SvgPicture.asset(AssetIcons.wall, width: 18.0),
             Expanded(
               child: Text(
@@ -50,14 +65,28 @@ class WallTile extends StatelessWidget {
             IconButton(
               style: IconButton.styleFrom(
                 backgroundColor: ColorsConst.lightPurple,
-                minimumSize: const Size(40.0, 40.0),
+                minimumSize: size,
               ),
-              onPressed: onTileTap,
-              icon: const Icon(
-                Icons.keyboard_arrow_right_rounded,
+              tooltip: isSynced ? null : "Upload",
+              onPressed: isSynced ? onTileTap : onUpload,
+              icon: Icon(
+                isSynced
+                    ? Icons.keyboard_arrow_right_rounded
+                    : Icons.file_upload_outlined,
                 color: ColorsConst.violet,
               ),
             ),
+            // IconButton(
+            //   style: IconButton.styleFrom(
+            //     backgroundColor: ColorsConst.lightPurple,
+            //     minimumSize: size,
+            //   ),
+            //   onPressed: onTileTap,
+            //   icon: const Icon(
+            //     Icons.keyboard_arrow_right_rounded,
+            //     color: ColorsConst.violet,
+            //   ),
+            // ),
           ],
         ),
       ),

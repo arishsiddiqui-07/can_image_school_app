@@ -3,7 +3,7 @@ import '../../../../core/error/exceptions.dart';
 
 abstract class ExecutionWallLocalDataSource {
   Map<String, dynamic> getWallById(String id);
-  // Map<String, dynamic> getPanelById(String id);
+  Map<String, dynamic> getPanelById(String id);
   Future<void> updateWall({
     required String id,
     required Map<String, dynamic> wall,
@@ -61,13 +61,13 @@ class ExecutionWallLocalDataSourceImpl implements ExecutionWallLocalDataSource {
     return allObjects;
   }
 
-  // @override
-  // Map<String, dynamic> getPanelById(String id) {
-  //   final Map<String, dynamic>? panel = panelDBPref.read(id);
-  //   if (panel != null) {
-  //     return panel;
-  //   } else {
-  //     throw LocalDBException('The panel with ID: $id could not be found.');
-  //   }
-  // }
+  @override
+  Map<String, dynamic> getPanelById(String id) {
+    final Map<String, dynamic>? panel = panelDBPref.read(id);
+    if (panel != null) {
+      return panel;
+    } else {
+      throw LocalDBException('The panel with ID: $id could not be found.');
+    }
+  }
 }

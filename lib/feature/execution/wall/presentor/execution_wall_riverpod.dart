@@ -8,6 +8,7 @@ import '../../../../config/navigation/navigator.dart';
 import '../../../../core/const/app_const.dart';
 import '../../../../core/image_video_picker/image_video_picker.dart';
 import '../../../../core/logManager/log_manager.dart';
+import '../../../../core/networkChecker/network_checker.dart';
 import '../../../../core/utils/custom_utils.dart';
 import '../../../../injection_container.dart';
 import 'execution_wall_repository.dart';
@@ -359,6 +360,152 @@ class ExecutionWallStateNotifier extends StateNotifier<ExecutionWallState> {
       AppPages.videoPlayer,
       arguments: VideoImageViewerData(path: filePath),
     );
+  }
+
+  //! Uploading Panel Data to server
+  //
+  Future<void> _uploadAndUpdatePanelFiles({
+    required Map<String, dynamic> panel,
+    required Map<String, dynamic> postData,
+  }) async {
+    final String panelID = panel["panelId"].toString();
+    List<Map<String, dynamic>> panelImages =
+        ((panel["panelImages"] ?? []) as List)
+            .map<Map<String, dynamic>>((w) => Map<String, dynamic>.from(w))
+            .toList();
+    for (int i = 0; i < panelImages.length; i++) {
+      final String panelImage = panelImages[i]["imagePath"] ?? '';
+      final String panelServerUrl = panelImages[i]["serverUrl"] ?? '';
+      if (panelServerUrl.isEmpty) {
+        final imageResult = await repository.uploadImage(
+          path: panelImage,
+          postData: postData,
+        );
+        await imageResult.fold(
+          (failure) {
+            showCustomSnackBar(
+              message: failure.message ?? 'Failed to upload object image',
+            );
+          },
+          (apiData) async {
+            final String uploadedAt = DateTime.now().toIso8601String();
+            panelImages[i]["uploadedAt"] = uploadedAt;
+            panelImages[i]["serverUrl"] = (apiData["data"] as List).first;
+            panel["panelImages"] = panelImages;
+            await repository.updatePanelLocally(id: panelID, panel: panel);
+          },
+        );
+      } else if (panelImage.isEmpty) {
+        showCustomSnackBar(
+          message: 'Please upload panel image at index: ${i + 1}',
+        );
+      }
+    }
+  }
+
+  Future<void> _uploadRawData({
+    required Map<String, dynamic> wall,
+    required String panelID,
+  }) async {
+    final panelResult = repository.getLocalPanelById(panelID);
+    await panelResult.fold(
+      (planFailure) {
+        showCustomSnackBar(
+          message: planFailure.message ?? 'Failed to get panel data',
+        );
+      },
+      (panelData) async {
+        final bool panelImgNotUploaded =
+            ((panelData["panelImages"] ?? []) as List).any(
+              (p) => (p["serverUrl"]?.isEmpty ?? true) == true,
+            );
+        if (panelImgNotUploaded) {
+          showCustomSnackBar(
+            message:
+                "All panel images are not uploaded to server. Please try again.",
+          );
+          return;
+        }
+        LogManager.traceEvent(
+          gesture,
+          "Uploading panel data to server for Panel ID: $panelID within Execution Flow.",
+        );
+        final List<String> remarkIDs = ((panelData["remark"] ?? []) as List)
+            .map<String>((r) => r["id"].toString())
+            .toList();
+        final Map<String, dynamic> completeRoomData = {
+          "panelId": panelID,
+          "remakrs": remarkIDs.join(","),
+          "panelPhoto": ((panelData["panelImages"] ?? []) as List)
+              .map((p) => p["serverUrl"])
+              .toList(),
+          "wallId": wall["wallId"],
+          "userId": userID,
+        };
+        final result = await repository.uploadPanelData(
+          panelData: completeRoomData,
+        );
+        await result.fold(
+          (failure) {
+            showCustomSnackBar(
+              message: failure.message ?? 'Failed to upload panel data.',
+            );
+          },
+          (apiData) async {
+            Map<String, dynamic> updatedPanel = Map<String, dynamic>.from(
+              panelData,
+            );
+            updatedPanel.addAll({"isMobileSync": true});
+            await repository.updatePanelLocally(
+              id: panelID,
+              panel: updatedPanel,
+            );
+            _getPanelsByIds(List<String>.from(wall["panelIDs"]));
+            showCustomSnackBar(
+              message:
+                  apiData["message"] ?? 'Panel data uploaded successfully.',
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> postPanelData({
+    required Map<String, dynamic> room,
+    required Map<String, dynamic> schoolData,
+    required Map<String, dynamic> wall,
+    required Map<String, dynamic> panel,
+  }) async {
+    final bool isCompleted = panel["isCompleted"] ?? false;
+    if (!isCompleted) {
+      showCustomSnackBar(
+        message: 'Please complete the panel data to continue with the upload.',
+      );
+      return;
+    }
+    final String name = "${panel["panelName"]}";
+    state = state.copywith(uploadingPanel: true, panelName: name);
+    final isConnected = await NetworkChecker.hasInternetConnection();
+    if (isConnected) {
+      state = state.copywith(uploadingFiles: true);
+      final Map<String, dynamic> wallPostData = {
+        'SchoolCode': schoolData["schoolCode"],
+        'PlanId': schoolData["planId"],
+        'ProjectCode': schoolData["projectCode"],
+        'UserId': userID,
+        'RoomCode': room["mobileRoomCode"],
+        'ProjectId': schoolData["projectId"],
+        'WallCode': wall["mobileWallCode"],
+      };
+      await _uploadAndUpdatePanelFiles(panel: panel, postData: wallPostData);
+      state = state.copywith(uploadingFiles: false);
+      final String panelID = panel["panelId"].toString();
+      await _uploadRawData(panelID: panelID, wall: wall);
+    } else {
+      showCustomSnackBar(message: 'No internet. Please check your connection.');
+    }
+    state = state.copywith(uploadingPanel: false, panelName: "");
   }
 }
 

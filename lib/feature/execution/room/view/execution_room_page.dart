@@ -113,6 +113,7 @@ class _ExecutionRoomPageState extends ConsumerState<ExecutionRoomPage> {
                       room: state.rooms[index],
                       onTileTap: () => notifier.goToRoomDetailPage(
                         roomData: state.rooms[index],
+                        school: widget.school,
                         folderAppendedPath: widget.folderAppendedPath,
                       ),
                       onUploadTap: () => notifier.postCompleteData(

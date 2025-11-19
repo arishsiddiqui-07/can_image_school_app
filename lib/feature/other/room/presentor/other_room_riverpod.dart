@@ -34,7 +34,7 @@ class OtherRoomStateNotifier extends StateNotifier<OtherRoomState> {
   }) async {
     Head.to(
       AppPages.otherRoomDetail,
-      arguments: ExecutionRoomDetailPageData(
+      arguments: CommonRoomDetailPageData(
         room: roomData,
         folderAppendedPath: folderAppendedPath,
       ),

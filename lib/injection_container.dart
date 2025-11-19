@@ -35,6 +35,7 @@ import 'feature/execution/room/data/execution_room_local_data_source.dart';
 import 'feature/execution/room/data/execution_room_repository_impl.dart';
 import 'feature/execution/room/presentor/execution_room_repository.dart';
 import 'feature/execution/room/presentor/execution_room_riverpod.dart';
+import 'feature/execution/wall/data/execution_wall_data_source.dart';
 import 'feature/execution/wall/data/execution_wall_local_data_source.dart';
 import 'feature/execution/wall/data/execution_wall_repository_impl.dart';
 import 'feature/execution/wall/presentor/execution_wall_repository.dart';
@@ -237,7 +238,7 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton<ExecutionWallRepository>(
-    () => ExecutionWallRepositoryImpl(localDataSource: sl()),
+    () => ExecutionWallRepositoryImpl(localDataSource: sl(), dataSource: sl()),
   );
 
   sl.registerLazySingleton<PostRecceProjectRepository>(
@@ -304,6 +305,9 @@ Future<void> init() async {
   );
   sl.registerLazySingleton<ExecutionRoomDataSource>(
     () => ExecutionRoomDataSourceImpl(dioClient: sl()),
+  );
+  sl.registerLazySingleton<ExecutionWallDataSource>(
+    () => ExecutionWallDataSourceImpl(dioClient: sl()),
   );
   sl.registerLazySingleton<PostRecceRoomDataSource>(
     () => PostRecceRoomDataSourceImpl(dioClient: sl()),

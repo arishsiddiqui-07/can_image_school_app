@@ -244,7 +244,7 @@ class OtherWallStateNotifier extends StateNotifier<OtherWallState> {
   }) {
     Head.to(
       AppPages.postReccePanel,
-      arguments: ExecutionPanelPageData(
+      arguments: CommonPanelPageData(
         wallData: wallData,
         panelData: panelData,
         isSynced: isSynced,

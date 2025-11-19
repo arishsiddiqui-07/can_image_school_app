@@ -16,10 +16,12 @@ import 'widgets/widgets.dart';
 class ExecutionWallPage extends ConsumerStatefulWidget {
   final Map<String, dynamic> roomData;
   final Map<String, dynamic> wallData;
+  final Map<String, dynamic> school;
   final String folderAppendedPath;
   const ExecutionWallPage({
     required this.roomData,
     required this.wallData,
+    required this.school,
     required this.folderAppendedPath,
     super.key,
   });
@@ -410,12 +412,17 @@ class ExecutionWallPageState extends ConsumerState<ExecutionWallPage> {
                       itemBuilder: (context, index) {
                         return PanelTile(
                           panel: state.panels[index],
-                          // isSynced: isSynced,
                           onTileTap: () => notifier.goToPanelPage(
                             panelData: state.panels[index],
                             wallData: widget.wallData,
                             isSynced: isSynced,
                             folderAppendedPath: folderAppendedPath,
+                          ),
+                          onUpload: () => notifier.postPanelData(
+                            panel: state.panels[index],
+                            room: widget.roomData,
+                            schoolData: widget.school,
+                            wall: widget.wallData,
                           ),
                         );
                       },

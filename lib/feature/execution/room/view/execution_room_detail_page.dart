@@ -13,9 +13,11 @@ import 'widgets/widgets.dart';
 
 class ExecutionRoomDetailPage extends ConsumerStatefulWidget {
   final Map<String, dynamic> roomData;
+  final Map<String, dynamic> school;
   final String folderAppendedPath;
   const ExecutionRoomDetailPage({
     required this.roomData,
+    required this.school,
     required this.folderAppendedPath,
     super.key,
   });
@@ -415,9 +417,11 @@ class _ExecutionRoomDetailPageState
                         wall: state.walls[index],
                         onTileTap: () => notifier.goToWallPage(
                           roomData: widget.roomData,
+                          school: widget.school,
                           wallData: state.walls[index],
                           folderAppendedPath: folderAppendedPath,
                         ),
+                        onUpload: () {},
                       );
                     },
                     separatorBuilder: (_, __) => const SizedBox(height: 8.0),

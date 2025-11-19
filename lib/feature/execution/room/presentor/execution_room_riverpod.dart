@@ -30,12 +30,14 @@ class ExecutionRoomStateNotifier extends StateNotifier<ExecutionRoomState> {
 
   void goToRoomDetailPage({
     required Map<String, dynamic> roomData,
+    required Map<String, dynamic> school,
     required String folderAppendedPath,
   }) async {
     Head.to(
       AppPages.executionRoomDetail,
       arguments: ExecutionRoomDetailPageData(
         room: roomData,
+        school: school,
         folderAppendedPath: folderAppendedPath,
       ),
     );
@@ -44,6 +46,7 @@ class ExecutionRoomStateNotifier extends StateNotifier<ExecutionRoomState> {
   void goToWallPage({
     required Map<String, dynamic> roomData,
     required Map<String, dynamic> wallData,
+    required Map<String, dynamic> school,
     required String folderAppendedPath,
   }) async {
     if (state.preVideoPath.isEmpty) {
@@ -54,9 +57,10 @@ class ExecutionRoomStateNotifier extends StateNotifier<ExecutionRoomState> {
     }
     await Head.to(
       AppPages.executionWall,
-      arguments: PreRecceWallPageData(
+      arguments: ExecutionWallPageData(
         roomData: roomData,
         wallData: wallData,
+        school: school,
         folderAppendedPath: folderAppendedPath,
       ),
     );
