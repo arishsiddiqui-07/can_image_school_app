@@ -147,6 +147,7 @@ Future<void> init() async {
     () => ExecutionRoomStateNotifier(
       repository: sl(),
       projectRepository: sl(),
+      wallRepository: sl(),
       picker: sl(),
     ),
   );

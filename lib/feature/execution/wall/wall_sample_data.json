@@ -1,7 +1,7 @@
 {
     "wallId": 1,
     "roomID": "",
-    "wallDirection": "",
+    "direction": "",
     "wallCondition": "",
     "wallConditions": [
         {

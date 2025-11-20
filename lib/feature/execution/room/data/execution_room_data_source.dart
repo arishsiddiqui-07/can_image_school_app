@@ -20,6 +20,12 @@ abstract class ExecutionRoomDataSource {
   Future<Map<String, dynamic>> uploadRoomData({
     required Map<String, dynamic> roomData,
   });
+  Future<Map<String, dynamic>> uploadRawRoomData({
+    required Map<String, dynamic> roomData,
+  });
+  Future<Map<String, dynamic>> uploadWallData({
+    required Map<String, dynamic> wallData,
+  });
 }
 
 class ExecutionRoomDataSourceImpl implements ExecutionRoomDataSource {
@@ -136,6 +142,52 @@ class ExecutionRoomDataSourceImpl implements ExecutionRoomDataSource {
       }
     } else {
       throw const ServerException('Failed to Upload Room Data');
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> uploadRawRoomData({
+    required Map<String, dynamic> roomData,
+  }) async {
+    var data = json.encode(roomData);
+    final response = await dioClient.dio.request(
+      'MobileApp/UpdateExecutionRoomDetails',
+      options: Options(method: 'POST'),
+      data: data,
+    );
+    if (response.statusCode == 200) {
+      if (response.data["status"] == 200) {
+        return response.data as Map<String, dynamic>;
+      } else {
+        throw ServerException(
+          response.data["message"] ?? "Failed to upload room data",
+        );
+      }
+    } else {
+      throw const ServerException('Failed to Upload Room Data');
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> uploadWallData({
+    required Map<String, dynamic> wallData,
+  }) async {
+    var data = json.encode(wallData);
+    final response = await dioClient.dio.request(
+      'MobileApp/UpdateExecutionWalls',
+      options: Options(method: 'POST'),
+      data: data,
+    );
+    if (response.statusCode == 200) {
+      if (response.data["status"] == 200) {
+        return response.data as Map<String, dynamic>;
+      } else {
+        throw ServerException(
+          response.data["message"] ?? "Failed to upload wall data",
+        );
+      }
+    } else {
+      throw const ServerException('Failed to Upload Wall Data');
     }
   }
 }

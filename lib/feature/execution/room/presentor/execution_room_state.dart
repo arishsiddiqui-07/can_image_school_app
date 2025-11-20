@@ -17,6 +17,8 @@ class ExecutionRoomState extends Equatable {
   final bool uploadingRoom;
   final bool uploadingFiles;
   final String roomName;
+  final bool uploadingWall;
+  final String wallName;
   const ExecutionRoomState({
     this.status = ApiStatus.initial,
     this.rooms = const <Map<String, dynamic>>[],
@@ -32,6 +34,8 @@ class ExecutionRoomState extends Equatable {
     this.uploadingRoom = false,
     this.uploadingFiles = false,
     this.roomName = "",
+    this.uploadingWall = false,
+    this.wallName = "",
   });
 
   ExecutionRoomState copywith({
@@ -49,6 +53,8 @@ class ExecutionRoomState extends Equatable {
     bool? uploadingRoom,
     bool? uploadingFiles,
     String? roomName,
+    bool? uploadingWall,
+    String? wallName,
   }) {
     return ExecutionRoomState(
       status: status ?? this.status,
@@ -65,6 +71,8 @@ class ExecutionRoomState extends Equatable {
       uploadingRoom: uploadingRoom ?? this.uploadingRoom,
       uploadingFiles: uploadingFiles ?? this.uploadingFiles,
       roomName: roomName ?? this.roomName,
+      uploadingWall: uploadingWall ?? this.uploadingWall,
+      wallName: wallName ?? this.wallName,
     );
   }
 
@@ -84,5 +92,7 @@ class ExecutionRoomState extends Equatable {
     uploadingRoom,
     uploadingFiles,
     roomName,
+    uploadingWall,
+    wallName,
   ];
 }

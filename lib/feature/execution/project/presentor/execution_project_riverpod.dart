@@ -307,6 +307,7 @@ class ExecutionProjectStateNotifier
     required String id,
     required Map<String, dynamic> panel,
   }) async {
+    panel.addAll({"isCompleted": panel["isMobileSync"] ?? false});
     final storeResult = await repository.createPanelLocally(
       id: id,
       panel: panel,

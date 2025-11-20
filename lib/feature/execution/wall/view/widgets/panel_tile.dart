@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/const/app_const.dart';
 import '../../../../../core/const/color_const.dart';
-// import '../../../../../core/custom/custom.dart';
 
 class PanelTile extends StatelessWidget {
   final Map<String, dynamic> panel;
@@ -17,7 +16,6 @@ class PanelTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // CustomLogger.pP(panel);
     final bool isSynced = panel["isMobileSync"] ?? false;
     final Size size = const Size(40.0, 40.0);
     return GestureDetector(

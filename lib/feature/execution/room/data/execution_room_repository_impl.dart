@@ -173,4 +173,56 @@ class ExecutionRoomRepositoryImpl implements ExecutionRoomRepository {
       return Left(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> uploadRawRoomData({
+    required Map<String, dynamic> roomData,
+  }) async {
+    try {
+      final response = await dataSource.uploadRawRoomData(roomData: roomData);
+      return Right(response);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout) {
+        return const Left(
+          ServerFailure('Connection timed out. Please try again.'),
+        );
+      }
+      final message =
+          e.response?.data?['message'] ??
+          e.message ??
+          'Failed to Upload Room Data';
+      return Left(ServerFailure(message));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> uploadWallData({
+    required Map<String, dynamic> wallData,
+  }) async {
+    try {
+      final response = await dataSource.uploadWallData(wallData: wallData);
+      return Right(response);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout) {
+        return const Left(
+          ServerFailure('Connection timed out. Please try again.'),
+        );
+      }
+      final message =
+          e.response?.data?['message'] ??
+          e.message ??
+          'Failed to Upload Wall Data';
+      return Left(ServerFailure(message));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

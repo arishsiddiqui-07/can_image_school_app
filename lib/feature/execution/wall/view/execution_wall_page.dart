@@ -77,6 +77,59 @@ class ExecutionWallPageState extends ConsumerState<ExecutionWallPage> {
           decoration: const BoxDecoration(gradient: lightIndigoGradient),
           child: state.status == ApiStatus.loading
               ? const CustomLoader()
+              : state.uploadingPanel
+              ? Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12.0,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12.0),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: ColorsConst.indigo.withValues(alpha: 0.15),
+                        ),
+                        child: const Icon(
+                          Icons.file_upload_outlined,
+                          color: ColorsConst.indigo,
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          spacing: 12.0,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    state.panelName,
+                                    style: const TextStyle(
+                                      color: ColorsConst.textDarkBlack,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16.0,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  "Uploading ${state.uploadingFiles ? "Files" : "Data"}",
+                                  style: const TextStyle(
+                                    color: ColorsConst.textGrey2,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const LinearProgressIndicator(
+                              color: ColorsConst.indigo,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
               : ListView(
                   padding: const EdgeInsets.all(16.0),
                   children: [
