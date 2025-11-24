@@ -7,7 +7,8 @@ import '../../../config/multi_language/multi_language.dart';
 import '../presentor/language_riverpod.dart';
 
 class LanguagePage extends ConsumerStatefulWidget {
-  const LanguagePage({super.key});
+  final bool fromHomePage;
+  const LanguagePage({this.fromHomePage = false, super.key});
 
   @override
   ConsumerState<LanguagePage> createState() => _LanguagePageState();
@@ -89,7 +90,9 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
                   CustomButton(
                     disable: state.selectedLangugae.isEmpty,
                     name: "Continue",
-                    onTap: notifier.onContinueTap,
+                    onTap: () => notifier.onContinueTap(
+                      fromHomePage: widget.fromHomePage,
+                    ),
                   ),
                 ],
               ),

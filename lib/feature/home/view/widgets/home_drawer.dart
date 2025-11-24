@@ -8,7 +8,16 @@ import '../../../../core/const/color_const.dart';
 import '../../presentor/home_riverpod.dart';
 
 class HomeDrawer extends ConsumerWidget {
-  const HomeDrawer({super.key});
+  HomeDrawer({super.key});
+
+  final List<Map<String, dynamic>> menu = [
+    {"name": "Profile", "pageName": AppPages.profile},
+    {
+      "name": "Change Language",
+      "pageName": AppPages.language,
+      "argument": true,
+    },
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,13 +44,21 @@ class HomeDrawer extends ConsumerWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 20.0),
               Expanded(
                 child: ListView.builder(
-                  itemCount: 2,
+                  itemCount: menu.length,
                   itemBuilder: (context, index) => ListTile(
+                    onTap: () {
+                      Head.back();
+                      Head.to(
+                        menu[index]["pageName"],
+                        arguments: menu[index]["argument"],
+                      );
+                    },
                     title: Text(
-                      'Item 1',
-                      style: TextStyle(
+                      menu[index]["name"],
+                      style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: ColorsConst.textDarkBlack,
                       ),

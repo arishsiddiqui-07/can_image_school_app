@@ -14,6 +14,7 @@ import '../../feature/execution/wall/view/execution_panel_page.dart';
 import '../../feature/execution/wall/view/execution_wall_page.dart';
 import '../../feature/execution/wall/view/qr_scanner_page.dart';
 import '../../feature/home/view/home_page.dart';
+import '../../feature/home/view/profile_page.dart';
 import '../../feature/language/view/language_page.dart';
 import '../../feature/other/project/view/other_project_page.dart';
 import '../../feature/other/room/view/other_room_detail_page.dart';
@@ -79,7 +80,8 @@ class AppRoutes {
       ),
       AppPages.language => MaterialPageRoute(
         settings: settings,
-        builder: (BuildContext context) => const LanguagePage(),
+        builder: (BuildContext context) =>
+            LanguagePage(fromHomePage: (settings.arguments ?? false) as bool),
       ),
       // Pre Recce Navigations
       AppPages.preRecceProject => MaterialPageRoute(
@@ -336,6 +338,10 @@ class AppRoutes {
         settings: settings,
         builder: (BuildContext context) =>
             StockDetailPage(id: settings.arguments as String),
+      ),
+      AppPages.profile => MaterialPageRoute(
+        settings: settings,
+        builder: (BuildContext context) => const ProfilePage(),
       ),
       _ => MaterialPageRoute(
         settings: settings,

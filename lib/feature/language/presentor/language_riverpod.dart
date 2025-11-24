@@ -17,7 +17,7 @@ class LanguageStateNotifier extends StateNotifier<LanguageState> {
     state = state.copywith(selectedLangugae: language);
   }
 
-  void onContinueTap() async {
+  void onContinueTap({required bool fromHomePage}) async {
     final Locale selectedLocale = state.selectedLangugae["locale"] as Locale;
     LogManager.traceEvent(
       gesture,
@@ -26,7 +26,7 @@ class LanguageStateNotifier extends StateNotifier<LanguageState> {
     await userDBPref.createOrUpdate(userLanguage, <String, dynamic>{
       userLanguage: selectedLocale.languageCode,
     });
-    Head.off(AppPages.login);
+    fromHomePage ? Head.back() : Head.off(AppPages.login);
   }
 }
 

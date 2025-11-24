@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'color_const.dart';
@@ -100,6 +101,7 @@ class AppConst {
   static late final String _appStoragePath;
   static late final int _androidSDK;
   static late final String _imgBaseUrl;
+  static late final String _appVersion;
 
   //! Getter of Application
   static String get baseUrl => _baseUrl;
@@ -107,10 +109,13 @@ class AppConst {
   static String get appStoragePath => _appStoragePath;
   static int get androidSDK => _androidSDK;
   static String get imgBaseUrl => _imgBaseUrl;
+  static String get appVersion => _appVersion;
 
   static Future<void> init() async {
     await dotenv.load(fileName: ".env");
     final deviceInfo = DeviceInfoPlugin();
+    final packageInfo = await PackageInfo.fromPlatform();
+    _appVersion = "${packageInfo.version}(${packageInfo.buildNumber})";
     String? appPath;
     if (Platform.isAndroid) {
       final androidInfo = await deviceInfo.androidInfo;
