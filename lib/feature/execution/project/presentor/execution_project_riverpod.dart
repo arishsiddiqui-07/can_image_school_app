@@ -277,6 +277,7 @@ class ExecutionProjectStateNotifier
     required String id,
     required Map<String, dynamic> wall,
   }) async {
+    wall.addAll({"isCompleted": wall["isMobileSync"] ?? false});
     final storeResult = await repository.createWallLocally(id: id, wall: wall);
     storeResult.fold((failure) {
       showCustomSnackBar(
