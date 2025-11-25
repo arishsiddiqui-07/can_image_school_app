@@ -17,31 +17,17 @@ showCustomSnackBar({
         children: [
           Visibility(
             visible: icon != null,
-            child: Icon(
-              icon,
-              color: ColorsConst.white,
-            ),
+            child: Icon(icon, color: ColorsConst.white),
           ),
-          Visibility(
-            visible: icon != null,
-            child: const SizedBox(
-              width: 10.0,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              message,
-            ),
-          ),
+          Visibility(visible: icon != null, child: const SizedBox(width: 10.0)),
+          Expanded(child: Text(message)),
         ],
       ),
       backgroundColor: backgroundColor,
       behavior: SnackBarBehavior.floating,
       dismissDirection: dismissDirection,
-      duration: duration ?? const Duration(seconds: 4),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8.0),
-      ),
+      duration: duration ?? const Duration(seconds: 10),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
     ),
   );
 }
