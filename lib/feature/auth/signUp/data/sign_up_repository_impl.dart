@@ -56,4 +56,30 @@ class SignUpRepositoryImpl implements SignUpRepository {
       return Left(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> uploadProfilePic({
+    required String path,
+  }) async {
+    try {
+      final response = await dataSource.uploadProfilePic(path: path);
+      return Right(response);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout) {
+        return const Left(
+          ServerFailure('Connection timed out. Please try again.'),
+        );
+      }
+      final message =
+          e.response?.data['message'] ??
+          e.message ??
+          'Update profile image failed';
+      return Left(ServerFailure(message));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

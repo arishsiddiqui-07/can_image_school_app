@@ -23,10 +23,12 @@ class ProfilePage extends StatelessWidget {
               Container(
                 width: screenWidth! * 0.4,
                 height: screenWidth! * 0.4,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
-                    image: AssetImage(AssetImages.man),
+                    image: profilePicPath.isNotEmpty
+                        ? NetworkImage(profilePicPath)
+                        : const AssetImage(AssetImages.man),
                     fit: BoxFit.fitHeight,
                   ),
                 ),

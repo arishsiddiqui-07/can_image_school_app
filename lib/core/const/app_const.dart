@@ -22,6 +22,7 @@ double? pendingScreenHeight;
 double? screenWidth;
 String userID = "";
 String userName = "";
+String profilePicPath = "";
 //! Master DB Data
 List<Map<String, dynamic>> roomTypes = [];
 List<String> floorTypes = [

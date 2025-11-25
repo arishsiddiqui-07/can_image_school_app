@@ -36,6 +36,7 @@ class LoginStateNotifier extends StateNotifier<LoginState> {
         );
         userID = userData["id"].toString();
         userName = "${userData["firstName"]} ${userData["lastName"]}";
+        profilePicPath = userData["profilePic"] ?? "";
         final String loggedInAt = DateTime.now().toIso8601String();
         userData.addAll({"loggedInAt": loggedInAt});
         final localResult = await repository.updateLocalUserData(userData);
