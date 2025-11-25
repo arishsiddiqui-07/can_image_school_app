@@ -31,6 +31,7 @@ class SplashStateNotifier extends StateNotifier<void> {
       }
       userID = userData["id"].toString();
       userName = "${userData["firstName"]} ${userData["lastName"]}";
+      profilePicPath = userData["profilePic"] ?? "";
       Head.offAll(AppPages.home);
       return;
     } else {
