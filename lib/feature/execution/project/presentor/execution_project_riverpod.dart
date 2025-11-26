@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../config/navigation/navigator.dart';
 import '../../../../core/const/app_const.dart';
+// import '../../../../core/custom/custom.dart';
 import '../../../../core/image_video_picker/image_video_picker.dart';
 import '../../../../core/networkChecker/network_checker.dart';
 import '../../../../core/utils/custom_utils.dart';
@@ -223,8 +224,8 @@ class ExecutionProjectStateNotifier
       (oldRoom) async {
         if (oldRoom["isRework"] != room["isRework"]) {
           await repository.deleteLocalRoom(roomID);
-          await _addRoomLocally(id: roomID, room: room);
         }
+        await _addRoomLocally(id: roomID, room: room);
       },
     );
   }
@@ -267,8 +268,8 @@ class ExecutionProjectStateNotifier
       (oldWall) async {
         if (oldWall["isRework"] != wall["isRework"]) {
           await repository.deleteLocalWall(wallID);
-          await _addWallLocally(id: wallID, wall: wall);
         }
+        await _addWallLocally(id: wallID, wall: wall);
       },
     );
   }
@@ -289,6 +290,7 @@ class ExecutionProjectStateNotifier
   }
 
   Future<void> _storePanel(Map<String, dynamic> panel) async {
+    // CustomLogger.p("Visiting Store plan for ID : ${panel["panelId"]}");
     final String panelID = panel["panelId"].toString();
     final panelResult = repository.getLocalPanelByPanelId(panelID);
     await panelResult.fold(
@@ -298,8 +300,8 @@ class ExecutionProjectStateNotifier
       (oldPanel) async {
         if (oldPanel["isRework"] != panel["isRework"]) {
           await repository.deleteLocalPanel(panelID);
-          await _addPanelLocally(id: panelID, panel: panel);
         }
+        await _addPanelLocally(id: panelID, panel: panel);
       },
     );
   }
